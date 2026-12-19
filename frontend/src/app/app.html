@@ -1,0 +1,22 @@
+<header style="background: #0f172a; color: #fff;">
+  <nav style="max-width: 1020px; margin: 0 auto; padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center;">
+    <a routerLink="/" style="color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none;">
+      Blog Academico
+    </a>
+
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a routerLink="/" style="color: #cbd5e1;">Inicio</a>
+
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/panel" style="color: #cbd5e1;">Panel de Autor</a>
+        <button type="button" class="btn btn-sm" (click)="cerrarSesion()">Salir</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-sm btn-primary" style="text-decoration: none;">Iniciar sesion</a>
+      }
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
