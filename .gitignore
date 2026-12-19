@@ -1,0 +1,13 @@
+﻿# Variables de entorno (nunca subir contraseñas)
+.env
+backend/.env
+
+# Dependencias y compilados
+node_modules/
+backend/vendor/
+frontend/dist/
+frontend/.angular/
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
