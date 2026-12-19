@@ -5,6 +5,7 @@ import { environment } from '../../../environments/environment';
 import {
   Articulo,
   ArticuloPayload,
+  AuditoriaResponse,
   Categoria,
   EstadoArticulo,
   Etiqueta,
@@ -73,5 +74,9 @@ export class BlogService {
 
   eliminarArticulo(id: number): Observable<{ message: string }> {
     return this.http.delete<{ message: string }>(`${this.apiUrl}/articulos/${id}`);
+  }
+
+  getAuditoria(): Observable<AuditoriaResponse> {
+    return this.http.get<AuditoriaResponse>(`${this.apiUrl}/auditoria`);
   }
 }

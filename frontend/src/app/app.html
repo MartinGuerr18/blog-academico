@@ -9,6 +9,9 @@
 
       @if (auth.isAuthenticated()) {
         <a routerLink="/panel" style="color: #cbd5e1;">Panel de Autor</a>
+        @if (auth.isAdmin()) {
+          <a routerLink="/auditoria" style="color: #cbd5e1;">Auditoria</a>
+        }
         <button type="button" class="btn btn-sm" (click)="cerrarSesion()">Salir</button>
       } @else {
         <a routerLink="/login" class="btn btn-sm btn-primary" style="text-decoration: none;">Iniciar sesion</a>

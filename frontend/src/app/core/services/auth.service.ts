@@ -14,6 +14,7 @@ export class AuthService {
 
   readonly user = this._user.asReadonly();
   readonly isAuthenticated = computed(() => Boolean(this._token()));
+  readonly isAdmin = computed(() => this._user()?.perfil?.nombre === 'administrador');
 
   login(email: string, password: string): Observable<LoginResponse> {
     return this.http

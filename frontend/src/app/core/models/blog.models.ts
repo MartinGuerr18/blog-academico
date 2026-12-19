@@ -60,3 +60,28 @@ export interface ArticuloPayload {
   estado?: EstadoArticulo;
   etiquetas?: number[];
 }
+
+export interface BitacoraAuditoria {
+  id: number;
+  tabla_afectada: string;
+  registro_id: number;
+  operacion: 'INSERT' | 'UPDATE' | 'DELETE';
+  usuario_bd: string;
+  detalle: string | null;
+  created_at: string;
+}
+
+export interface BitacoraError {
+  id: number;
+  procedimiento: string;
+  codigo_sqlstate: string;
+  codigo_mysql: number | null;
+  mensaje: string;
+  usuario_bd: string;
+  created_at: string;
+}
+
+export interface AuditoriaResponse {
+  auditoria: BitacoraAuditoria[];
+  errores: BitacoraError[];
+}
